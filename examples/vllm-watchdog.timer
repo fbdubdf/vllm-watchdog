@@ -1,0 +1,10 @@
+# 예시: ~/.config/systemd/user/vllm-watchdog.timer
+[Unit]
+Description=Run vLLM watchdog every 5 minutes
+
+[Timer]
+OnBootSec=10min
+OnUnitActiveSec=5min
+
+[Install]
+WantedBy=timers.target

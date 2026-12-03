@@ -1,0 +1,10 @@
+# 예시: ~/.config/systemd/user/vllm-watchdog.service  (경로는 자기 환경에 맞게 바꿉니다)
+[Unit]
+Description=vLLM watchdog (one check)
+
+[Service]
+Type=oneshot
+Environment=VW_URL=http://127.0.0.1:8000
+Environment=VW_MODEL=your-served-model-name
+Environment=VW_CONTAINER=vllm
+ExecStart=/usr/bin/python3 /path/to/vllm-watchdog/vllm_watchdog.py
